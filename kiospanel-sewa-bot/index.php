@@ -1,0 +1,6 @@
+<?php require __DIR__.'/config.php'; $plans=db()->query("SELECT * FROM plans WHERE is_active=1 ORDER BY price")->fetchAll(); ?>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=e(APP_NAME)?></title><link rel="stylesheet" href="assets/style.css"></head><body>
+<nav><b>⚡ <?=e(APP_NAME)?></b><div><a href="login.php">Masuk</a><a class="btn" href="register.php">Mulai Sekarang</a></div></nav>
+<header class="hero"><span class="pill">BOT HOSTING • MUDAH • TERJANGKAU</span><h1>Jalankan bot kamu.<br><em>Kami bantu kelola.</em></h1><p>Pilih paket sewa bot sesuai kebutuhan. Pantau pesanan dan masa aktif dari satu dashboard.</p><a class="btn" href="#paket">Lihat Paket</a></header>
+<main id="paket"><h2>Pilih Paket</h2><div class="grid"><?php foreach($plans as $p): ?><article class="card"><span class="pill"><?=e($p['resource_label'])?></span><h3><?=e($p['name'])?></h3><p><?=e($p['description'])?></p><div class="price"><?=money((int)$p['price'])?><small>/ <?= (int)$p['duration_days']?> hari</small></div><a class="btn full" href="register.php">Pilih Paket</a></article><?php endforeach ?></div></main>
+<footer>© <?=date('Y')?> <?=e(APP_NAME)?> • Layanan independen</footer></body></html>
